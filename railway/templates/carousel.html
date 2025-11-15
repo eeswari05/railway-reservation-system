@@ -1,0 +1,260 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block a %}
+<style>
+    .carousel-container {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 20px;
+    }
+
+    .carousel {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .carousel-inner {
+        border-radius: 20px !important;
+    }
+
+    .carousel-item img {
+        object-fit: cover;
+        height: 500px;
+    }
+
+    .carousel-control {
+        width: 5%;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 50%;
+        margin: 0 20px;
+        height: 50px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .carousel-control:hover {
+        background: rgba(0, 0, 0, 0.4);
+    }
+
+    .carousel-indicators {
+        bottom: 20px;
+    }
+
+    .carousel-indicators li {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin: 0 5px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border: 2px solid white;
+    }
+
+    .carousel-indicators .active {
+        background-color: #3498db;
+    }
+
+    .content-section {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .intro-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+    }
+
+    .intro-title {
+        color: #2c3e50;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .intro-text {
+        color: #34495e;
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    .features-list {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+    }
+
+    .features-list li {
+        padding: 10px 0;
+        padding-left: 30px;
+        position: relative;
+        color: #34495e;
+    }
+
+    .features-list li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: #2ecc71;
+        font-weight: bold;
+    }
+
+    .modules-title {
+        background: linear-gradient(145deg, #2c3e50, #3498db);
+        color: white;
+        padding: 15px 30px;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .module-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .module-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .module-image {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 15px;
+        margin-bottom: 20px;
+    }
+
+    .module-title {
+        color: #2c3e50;
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .module-description {
+        color: #7f8c8d;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+        .carousel-item img {
+            height: 300px;
+        }
+
+        .intro-card {
+            padding: 20px;
+        }
+
+        .modules-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="carousel-container">
+<div id="myCarousel" class="carousel slide" data-ride="carousel">
+    <ol class="carousel-indicators">
+      <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+      <li data-target="#myCarousel" data-slide-to="1"></li>
+      <li data-target="#myCarousel" data-slide-to="2"></li>
+    </ol>
+
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="{% static 'images/Bus1.png' %}" alt="Train Image 1">
+        </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/Bus2.jpg' %}" alt="Train Image 2">
+      </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/Bus3.jpg' %}" alt="Train Image 3">
+        </div>
+      </div>
+
+        <a class="carousel-control-prev" href="#myCarousel" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+        <a class="carousel-control-next" href="#myCarousel" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+</div>
+
+<div class="content-section">
+    <div class="intro-card">
+        <h2 class="intro-title">Railway Reservation System</h2>
+        <p class="intro-text">
+            Railway Reservation System is designed to automate the online ticket purchasing through an
+    easy-to-use online train ticket booking system. Embed our online train ticketing system into your website and enable
+    your customers to book tickets for various routes and destinations. With the railway ticket reservation system, you can manage
+    reservations, client data, and passenger lists. You can also schedule routes, set
+            seat availability, upload an interactive seat map and let customers select their seats.
+        </p>
+        <p class="intro-text">
+            E-Ticket Booking application development for a leading luxury coach operator in Singapore to enable customers to reserve their tickets online easily & securely.
+        </p>
+        <ul class="features-list">
+    <li>Easy & convenient booking</li>
+    <li>Manage reservations & seating effectively</li>
+    <li>Safe & secure payment gateway module</li>
+    <li>Detail reports for managing trips</li>
+    <li>Easy & convenient booking</li>
+        </ul>
+    </div>
+
+    <h4 class="modules-title">Project Modules</h4>
+
+    <div class="modules-grid">
+        <div class="module-card">
+            <img src="{% static 'images/img21.png' %}" alt="Railway System" class="module-image">
+            <h5 class="module-title">Railway Reservation System</h5>
+            <p class="module-description">
+                The Railway Reservation System is available under two licensing options: User and Developer License. 
+                Custom modifications available upon request.
+            </p>
+        </div>
+
+        <div class="module-card">
+            <img src="{% static 'images/img31.jpg' %}" alt="Railway System" class="module-image">
+            <h5 class="module-title">Railway Reservation System</h5>
+            <p class="module-description">
+                The Railway Reservation System is available under two licensing options: User and Developer License. 
+                Custom modifications available upon request.
+            </p>
+        </div>
+
+        <div class="module-card">
+            <img src="{% static 'images/img53.jpg' %}" alt="Login Management" class="module-image">
+            <h5 class="module-title">Login Management</h5>
+            <p class="module-description">
+                The Railway Reservation System is available under two licensing options: User and Developer License. 
+                Custom modifications available upon request.
+            </p>
+        </div>
+    </div>
+ </div>
+{% endblock %}

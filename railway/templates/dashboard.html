@@ -1,0 +1,79 @@
+{% extends 'navigation2.html' %}
+{% load static %}
+{% block b %}
+<style>
+    body {
+        background: #f5f7fa;
+        min-height: 100vh;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    .dashboard-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    .dashboard-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 40px;
+        transition: transform 0.2s ease;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-2px);
+    }
+    .dashboard-title {
+        color: #2c3e50;
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    .dashboard-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .menu-button {
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 16px 24px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-align: center;
+        text-decoration: none;
+        display: block;
+    }
+    .menu-button:hover {
+        background: #2980b9;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+    }
+    .menu-button:active {
+        transform: translateY(0);
+    }
+    .menu-button.logout {
+        background: #e74c3c;
+    }
+    .menu-button.logout:hover {
+        background: #c0392b;
+        box-shadow: 0 4px 12px rgba(231, 76, 60, 0.2);
+    }
+</style>
+
+<div class="dashboard-container">
+    <div class="dashboard-card">
+        <h1 class="dashboard-title">User Dashboard</h1>
+        <div class="dashboard-menu">
+            <a href="{% url 'dashboard' %}" class="menu-button">Dashboard</a>
+            <a href="{% url 'search_train' %}" class="menu-button">Search Train</a>
+            <a href="{% url 'my_booking' %}" class="menu-button">My Booking</a>
+            <a href="{% url 'log_out' %}" class="menu-button logout">Logout</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

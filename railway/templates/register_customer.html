@@ -1,0 +1,199 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block a %}
+<style>
+    .register-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .register-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .register-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #3498db, #2ecc71, #e74c3c);
+    }
+
+    .register-title {
+        text-align: center;
+        color: #2c3e50;
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #2c3e50;
+        font-weight: 500;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #3498db;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .form-input::placeholder {
+        color: #95a5a6;
+    }
+
+    .gender-group {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        padding: 12px 15px;
+        background: #f8f9fa;
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+    }
+
+    .gender-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    .gender-option input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    .register-button {
+        width: 100%;
+        padding: 12px;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .register-button:hover {
+        background: #2980b9;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+    }
+
+    .register-button:active {
+        transform: translateY(0);
+    }
+
+    @media (max-width: 576px) {
+        .register-container {
+            padding: 0 15px;
+        }
+
+        .register-card {
+            padding: 30px 20px;
+        }
+
+        .register-title {
+            font-size: 24px;
+        }
+
+        .gender-group {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+    }
+</style>
+
+{% if error %}
+<script>
+    alert('Registration Successful');
+    window.location = '{% url "login_customer" %}';
+</script>
+{% endif %}
+
+<div class="register-container">
+    <div class="register-card">
+        <h2 class="register-title">Register your account</h2>
+    <form method="post" action="">
+        {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-input" placeholder="Enter first name" name="fname" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-input" placeholder="Enter last name" name="lname" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-input" placeholder="Enter username" name="uname" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-input" placeholder="Enter password" name="pwd" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Gender</label>
+                <div class="gender-group">
+                    <label class="gender-option">
+                        <input type="radio" value="Male" name="male" required>
+                        Male
+                    </label>
+                    <label class="gender-option">
+                        <input type="radio" value="Female" name="male" required>
+                        Female
+                    </label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="Enter email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mobile</label>
+                <input type="text" class="form-input" placeholder="Enter mobile number" name="mobile" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" class="form-input" name="birth" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Full Address</label>
+                <input type="text" class="form-input" placeholder="Enter address" name="add" required>
+            </div>
+            <button type="submit" class="register-button">Register</button>
+    </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends 'navigation2.html' %}
+{% load static %}
+{% block b %}
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        background-attachment: fixed;
+    }
+    .modern-bg-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(255,255,255,0.08);
+        pointer-events: none;
+        z-index: 0;
+    }
+    .booking-card {
+        color: #222;
+        border: none;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.95);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+        padding: 40px 32px 32px 32px;
+        margin-top: 40px;
+        margin-bottom: 40px;
+        position: relative;
+        z-index: 1;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .booking-card h3 {
+        font-weight: 700;
+        color: #4f3ca7;
+        letter-spacing: 1px;
+    }
+    .table thead {
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+    }
+    .table-bordered {
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+    }
+    .table td, .table th {
+        vertical-align: middle;
+    }
+    .table a {
+        color: #e74c3c;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+    .table a:hover {
+        color: #c0392b;
+        text-decoration: underline;
+    }
+    input[type=text][type=password]{
+    border-radius:8px;
+    width:600px;
+    height:16px;
+    }
+</style>
+<div class="modern-bg-overlay"></div>
+
+{% if error %}
+<script>
+  alert('Booking Deleted Successfully')
+  window.location='{% url 'my_booking' %}'
+</script>
+{% endif %}
+<div class="booking-card">
+        <h3><strong>Booking Details</strong></h3><hr>
+
+<div class="container">
+<table class="table table-bordered" id="myTable">
+  <thead style="color:white;background-color:#333">
+  <tr>
+    <th>Sr No</th>
+    <th>Passenger</th>
+      <th>Train Name & No.</th>
+      <th>Age</th>
+    <th>Gender</th>
+    <th>Date</th>
+       <th>Fare</th>
+       <th>Travelling</th>
+       <th>Status</th>
+    <th>Action</th>
+     <th>Action</th>
+  </tr>
+  </thead>
+   <tbody>
+
+    {% for i in pro %}
+
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.name}}</td>
+    <td>{{i.train.trainname}}. {{i.train.tran_no}}</td>
+      <td>{{i.age}}</td>
+      <td>{{i.gender}}</td>
+      <td>{{i.date1}}</td>
+      <td>{{i.fare}}</td>
+      <td>{{i.route}}</td>
+      {% if i.status == 'set' %}
+      <td style="color:green">Booking Confirmed</td>
+      {% else %}
+      <td style="color:red">No Transaction</td>
+      {% endif %}
+    <td><a href="{% url 'delte_my_booking' i.id %}" style="color:red"><u>Delete</u></a>
+    <td><a href="{% url 'view_ticket' i.id %}" style="color:red"><u>View&nbsp;Ticket</u></a>
+    </td>
+
+  </tr>
+
+    {% endfor %}
+    </tbody>
+</table>
+
+ </div>
+
+</div>
+
+{% endblock %}

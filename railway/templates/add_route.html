@@ -1,0 +1,91 @@
+{% extends 'navigation3.html' %}
+{% load static %}
+{% block b %}
+
+{% if error %}
+alert('Route is added successfully')
+{%  endif %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        background-attachment: fixed;
+    }
+    .modern-card {
+        color: #222;
+        border: none;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.95);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+        padding: 40px 32px 32px 32px;
+        margin-top: 40px;
+        margin-bottom: 40px;
+        position: relative;
+        z-index: 1;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .modern-card h3 {
+        font-weight: 700;
+        color: #4f3ca7;
+        letter-spacing: 1px;
+    }
+    .modern-card input[type="text"],
+    .modern-card input[type="number"],
+    .modern-card select {
+        border-radius: 8px;
+        width: 100%;
+        height: 38px;
+        margin-bottom: 18px;
+        border: 1px solid #ccc;
+        padding: 8px 12px;
+        font-size: 1rem;
+        transition: border 0.2s;
+    }
+    .modern-card input[type="text"]:focus,
+    .modern-card input[type="number"]:focus,
+    .modern-card select:focus {
+        border: 1.5px solid #764ba2;
+        outline: none;
+    }
+    .modern-card input[type="submit"] {
+        color: #fff;
+        border-radius: 8px;
+        width: 120px;
+        height: 40px;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        font-weight: 600;
+        letter-spacing: 1px;
+        box-shadow: 0 2px 8px rgba(76,71,255,0.08);
+        transition: background 0.2s, box-shadow 0.2s;
+    }
+    .modern-card input[type="submit"]:hover {
+        background: linear-gradient(90deg, #764ba2 0%, #667eea 100%);
+        box-shadow: 0 4px 16px rgba(76,71,255,0.16);
+    }
+</style>
+{% if error %}
+<script>
+alert('Added New Route Sucessfully');
+window.location='{% url 'availableroute' %}';
+</script>
+{% endif %}
+<div class="modern-card">
+        <h3><strong>Add New Route</strong></h3><hr>
+    <form method="post" action="">
+        {% csrf_token %}
+        <select name="bus">
+            {% for i in data %}
+            <option value="{{i.id}}">{{i.trainname}}.[{{i.train_no}}]</option>
+            {% endfor  %}
+        </select>
+        Route:<br><input type="text" placeholder="Enter Route" name="route"><br>
+        Distance:<br><input type="number" placeholder="Enter Distance" name="dis"><br>
+        Fare:<br><input type="number" placeholder="Enter fare" name="fare"><br>
+        <input type="submit" value="Add Route">
+    </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends 'navigation3.html' %}
+{% load static %}
+{% block b %}
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        background-attachment: fixed;
+        position: relative;
+        overflow-x: hidden;
+    }
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        pointer-events: none;
+    }
+    .modern-card {
+        color: #222;
+        border: none;
+        border-radius: 24px;
+        background: rgba(255,255,255,0.95);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+        padding: 40px 32px 32px 32px;
+        margin-top: 40px;
+        margin-bottom: 40px;
+        position: relative;
+        z-index: 1;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        transform: translateY(0);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .modern-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+    }
+    .modern-card h3 {
+        font-weight: 700;
+        color: #4f3ca7;
+        letter-spacing: 1px;
+        margin-bottom: 30px;
+        position: relative;
+    }
+    .modern-card h3::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        border-radius: 3px;
+    }
+    .modern-btn {
+        width: 100%;
+        max-width: 600px;
+        color: #fff;
+        border-radius: 12px;
+        height: 52px;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(76,71,255,0.15);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    .modern-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    .modern-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(76,71,255,0.25);
+    }
+    .modern-btn:hover::before {
+        transform: translateX(100%);
+    }
+    .modern-btn:active {
+        transform: translateY(1px);
+    }
+</style>
+<center>
+<div class="modern-card">
+    <h3><strong>Admin Dashboard</strong></h3>
+    <h3><a href="{% url 'admindashboard' %}"><button class="modern-btn">Dashboard</button></a></h3>
+    <h3><a href="{% url 'add_train' %}"><button class="modern-btn">Add Train</button></a></h3>
+    <h3><a href="{% url 'add_route' %}"><button class="modern-btn">Add Route</button></a></h3>
+    <h3><a href="{% url 'availableroute' %}"><button class="modern-btn">View Route</button></a></h3>
+    <h3><a href="{% url 'view_train' %}"><button class="modern-btn">Train Report</button></a></h3>
+    <h3><a href="{% url 'viewbookings' %}"><button class="modern-btn">View Bookings</button></a></h3>
+    <h3><a href="{% url 'log_out' %}"><button class="modern-btn">Logout</button></a></h3>
+</div>
+    </center>
+{% endblock %}
+  <li id="id1"><a href="{% url 'availableroute' %}">View Route</a></li>

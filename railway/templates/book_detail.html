@@ -1,0 +1,226 @@
+{% extends 'navigation2.html' %}
+{% load static %}
+{% block b %}
+<style>
+    body {
+        background: linear-gradient(120deg, #f9d423 0%, #ff4e50 100%);
+        min-height: 100vh;
+        font-family: 'Montserrat', Arial, sans-serif;
+    }
+    .modern-container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        padding: 40px 40px 30px 40px;
+    }
+    .modern-container h3 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #ff4e50;
+        margin-bottom: 10px;
+    }
+    .modern-container hr {
+        border: none;
+        border-top: 2px solid #f9d423;
+        margin: 20px 0;
+    }
+    .train-detail-table {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    .train-detail-table td {
+        padding: 10px 0;
+        font-size: 1.1rem;
+    }
+    .modern-form input[type="text"],
+    .modern-form input[type="number"],
+    .modern-form select {
+        border-radius: 8px;
+        width: 260px;
+        height: 40px;
+        border: 1px solid #ddd;
+        margin: 10px 15px 10px 0;
+        padding: 0 12px;
+        font-size: 1rem;
+        transition: border 0.2s;
+    }
+    .modern-form input[type="text"]:focus,
+    .modern-form input[type="number"]:focus,
+    .modern-form select:focus {
+        border: 1.5px solid #ff4e50;
+        outline: none;
+    }
+    .modern-form input[type="submit"] {
+        color: #fff;
+        border-radius: 8px;
+        width: 120px;
+        height: 40px;
+        background: linear-gradient(90deg, #ff4e50 60%, #f9d423 100%);
+        border: none;
+        font-weight: 600;
+        margin-left: 20px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .modern-form input[type="submit"]:hover {
+        background: linear-gradient(90deg, #f9d423 0%, #ff4e50 100%);
+    }
+    .modern-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: #fafafa;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .modern-table th, .modern-table td {
+        padding: 12px 10px;
+        text-align: center;
+    }
+    .modern-table th {
+        background: linear-gradient(90deg, #ff4e50 60%, #f9d423 100%);
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+    .modern-table tr:nth-child(even) {
+        background: #f3f3f3;
+    }
+    .modern-table tr:hover {
+        background: #ffe7c7;
+    }
+    .delete-link {
+        color: #ff4e50;
+        font-weight: 600;
+        text-decoration: underline;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+    .delete-link:hover {
+        color: #d7263d;
+    }
+    .total-bar {
+        background: linear-gradient(90deg, #ff4e50 60%, #f9d423 100%);
+        padding: 12px 30px;
+        border-radius: 10px;
+        margin-top: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: 700;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .book-now-btn {
+        background: #fff;
+        color: #ff4e50;
+        border-radius: 8px;
+        border: 2px solid #fff;
+        padding: 8px 24px;
+        margin-left: 30px;
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+    }
+    .book-now-btn:hover {
+        background: #ff4e50;
+        color: #fff;
+        border: 2px solid #fff;
+    }
+    @media (max-width: 1000px) {
+        .modern-container { padding: 20px 5vw; }
+        .train-detail-table, .modern-table { font-size: 0.95rem; }
+    }
+    @media (max-width: 600px) {
+        .modern-container { padding: 10px 2vw; }
+        .modern-form input, .modern-form select { width: 100%; margin: 10px 0; }
+        .total-bar { flex-direction: column; align-items: flex-start; }
+        .book-now-btn { margin-left: 0; margin-top: 10px; }
+    }
+</style>
+{% if error %}
+<script>
+    alert('Passenger Added Successfully');
+    window.location='{% url 'book_detail' coun data2.id route1 %}';
+</script>
+{% endif %}
+
+<div class="modern-container">
+    <h3>Train Detail</h3>
+    <hr>
+    <table class="train-detail-table">
+        <tr>
+            <td><img src="{{data2.img.url}}" style="width:100px;height:70px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08);"></td>
+            <td>
+                <b>Train Name: {{data2.trainname}}</b><br>
+                Train Number: {{data2.train_no}}<br>
+                From City: {{data2.from_city}}<br>
+                Fare: {{data.fare}}<br>
+            </td>
+        </tr>
+    </table>
+    <hr>
+    <h3>Enter Passenger Details</h3>
+    <hr>
+    <form method="post" action="" class="modern-form">
+        {% csrf_token %}
+        <input type="text" placeholder="Passenger Name" name="name" required>
+        <input type="number" placeholder="Passenger Age" name="age" required>
+        <select name="gender">
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+        <input type="submit" value="Add">
+    </form>
+    <br>
+    <hr>
+    <h3>All Added Passengers</h3>
+    <hr>
+    <div class="container">
+        {% for i in messages %}
+            <h3 style="color:red"><strong>! {{i}}</strong></h3>
+        {% endfor %}
+        <table class="modern-table" id="myTable">
+            <thead>
+                <tr>
+                    <th>Sr No</th>
+                    <th>Name</th>
+                    <th>Train Name & No.</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Date</th>
+                    <th>Fare</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in pro %}
+                    {% if i.status != 'set' %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{i.name}}</td>
+                        <td>{{i.train.trainname}}. {{i.train.train_no}}</td>
+                        <td>{{i.age}}</td>
+                        <td>{{i.gender}}</td>
+                        <td>{{i.date1}}</td>
+                        <td>{{i.fare}}</td>
+                        <td>
+                            <a href="{% url 'delete_passenger' i.id data2.id route1 %}" class="delete-link">Delete</a>
+                        </td>
+                    </tr>
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="total-bar">
+        Total = {{total}}
+        <a href="{% url 'card_detail' total coun route1 pid %}" class="book-now-btn">Book Now</a>
+    </div>
+</div>
+{% endblock %}
